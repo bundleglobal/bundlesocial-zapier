@@ -657,6 +657,13 @@ module.exports = [
 				_body: true,
 			},
 			{
+				key: 'tiktokShop',
+				label: 'TikTok Shop',
+				type: 'boolean',
+				helpText: 'Optional. TikTok only. When true, the portal also offers to link TikTok Shop once TikTok is connected, so the creator can publish shoppable videos (data.TIKTOK.shopProduct). TikTok Shop serves US and Southeast Asia creators, not the UK or the EU.',
+				_body: true,
+			},
+			{
 				key: 'forceBrowserOAuth',
 				label: 'Force Browser OAuth',
 				type: 'boolean',
@@ -938,6 +945,14 @@ module.exports = [
 					key: 'tiktokForceLogin',
 					in: 'body',
 					to: 'tiktokForceLogin',
+					shape: {
+						kind: 'boolean',
+					},
+				},
+				{
+					key: 'tiktokShop',
+					in: 'body',
+					to: 'tiktokShop',
 					shape: {
 						kind: 'boolean',
 					},

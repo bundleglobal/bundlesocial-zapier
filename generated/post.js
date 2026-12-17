@@ -530,6 +530,15 @@ module.exports = [
 				_platform: 'FACEBOOK',
 			},
 			{
+				key: 'data__FACEBOOK__isAiGenerated',
+				label: 'Facebook: Is AI Generated',
+				type: 'boolean',
+				helpText: 'Set to true if the video was created or edited with AI. Adds Facebook\'s AI disclosure. Only for type REEL.',
+				group: 'data_facebook',
+				_body: true,
+				_platform: 'FACEBOOK',
+			},
+			{
 				key: 'data__INSTAGRAM__type',
 				label: 'Instagram: Type',
 				type: 'string',
@@ -825,6 +834,22 @@ module.exports = [
 						sample: 'parent_post_author_only',
 					},
 				],
+				group: 'data_threads',
+				_body: true,
+				_platform: 'THREADS',
+			},
+			{
+				key: 'data__THREADS__locationId',
+				label: 'Threads: Location ID',
+				type: 'string',
+				group: 'data_threads',
+				_body: true,
+				_platform: 'THREADS',
+			},
+			{
+				key: 'data__THREADS__locationName',
+				label: 'Threads: Location Name',
+				type: 'string',
 				group: 'data_threads',
 				_body: true,
 				_platform: 'THREADS',
@@ -1172,6 +1197,22 @@ module.exports = [
 				_platform: 'TIKTOK',
 			},
 			{
+				key: 'data__TIKTOK__shopProduct__id',
+				label: 'TikTok: Shop Product: ID',
+				type: 'string',
+				group: 'data_tiktok',
+				_body: true,
+				_platform: 'TIKTOK',
+			},
+			{
+				key: 'data__TIKTOK__shopProduct__anchorTitle',
+				label: 'TikTok: Shop Product: Anchor Title',
+				type: 'string',
+				group: 'data_tiktok',
+				_body: true,
+				_platform: 'TIKTOK',
+			},
+			{
 				key: 'data__LINKEDIN__text',
 				label: 'LinkedIn: Text',
 				type: 'text',
@@ -1184,6 +1225,26 @@ module.exports = [
 				label: 'LinkedIn: Upload IDs',
 				type: 'string',
 				list: true,
+				group: 'data_linkedin',
+				_body: true,
+				_platform: 'LINKEDIN',
+			},
+			{
+				key: 'data__LINKEDIN__mediaItems',
+				label: 'LinkedIn: Media Items',
+				children: [
+					{
+						key: 'uploadId',
+						label: 'Upload ID',
+						type: 'string',
+						required: true,
+					},
+					{
+						key: 'altText',
+						label: 'Alt Text',
+						type: 'string',
+					},
+				],
 				group: 'data_linkedin',
 				_body: true,
 				_platform: 'LINKEDIN',
@@ -1893,7 +1954,7 @@ module.exports = [
 			{
 				key: 'data__GOOGLE_BUSINESS__eventStartDate',
 				label: 'Google Business Profile: Event Start Date',
-				type: 'datetime',
+				type: 'string',
 				group: 'data_google_business',
 				_body: true,
 				_platform: 'GOOGLE_BUSINESS',
@@ -1901,7 +1962,7 @@ module.exports = [
 			{
 				key: 'data__GOOGLE_BUSINESS__eventEndDate',
 				label: 'Google Business Profile: Event End Date',
-				type: 'datetime',
+				type: 'string',
 				group: 'data_google_business',
 				_body: true,
 				_platform: 'GOOGLE_BUSINESS',
@@ -2046,6 +2107,38 @@ module.exports = [
 						sample: 'ONE_WEEK',
 					},
 				],
+				group: 'data_snapchat',
+				_body: true,
+				_platform: 'SNAPCHAT',
+			},
+			{
+				key: 'data__SNAPCHAT__link',
+				label: 'Snapchat: Link',
+				type: 'string',
+				group: 'data_snapchat',
+				_body: true,
+				_platform: 'SNAPCHAT',
+			},
+			{
+				key: 'data__SNAPCHAT__linkStickerText',
+				label: 'Snapchat: Link Sticker Text',
+				type: 'string',
+				group: 'data_snapchat',
+				_body: true,
+				_platform: 'SNAPCHAT',
+			},
+			{
+				key: 'data__SNAPCHAT__linkStickerPlacement__centerX',
+				label: 'Snapchat: Link Sticker Placement: Center X',
+				type: 'number',
+				group: 'data_snapchat',
+				_body: true,
+				_platform: 'SNAPCHAT',
+			},
+			{
+				key: 'data__SNAPCHAT__linkStickerPlacement__centerY',
+				label: 'Snapchat: Link Sticker Placement: Center Y',
+				type: 'number',
 				group: 'data_snapchat',
 				_body: true,
 				_platform: 'SNAPCHAT',
@@ -2464,6 +2557,14 @@ module.exports = [
 					to: 'data.FACEBOOK.textFormatPresetId',
 				},
 				{
+					key: 'data__FACEBOOK__isAiGenerated',
+					in: 'body',
+					to: 'data.FACEBOOK.isAiGenerated',
+					shape: {
+						kind: 'boolean',
+					},
+				},
+				{
 					key: 'data__INSTAGRAM__type',
 					in: 'body',
 					to: 'data.INSTAGRAM.type',
@@ -2640,6 +2741,16 @@ module.exports = [
 					key: 'data__THREADS__replyControl',
 					in: 'body',
 					to: 'data.THREADS.replyControl',
+				},
+				{
+					key: 'data__THREADS__locationId',
+					in: 'body',
+					to: 'data.THREADS.locationId',
+				},
+				{
+					key: 'data__THREADS__locationName',
+					in: 'body',
+					to: 'data.THREADS.locationName',
 				},
 				{
 					key: 'data__THREADS__linkAttachment',
@@ -2877,6 +2988,16 @@ module.exports = [
 					to: 'data.TIKTOK.locationName',
 				},
 				{
+					key: 'data__TIKTOK__shopProduct__id',
+					in: 'body',
+					to: 'data.TIKTOK.shopProduct.id',
+				},
+				{
+					key: 'data__TIKTOK__shopProduct__anchorTitle',
+					in: 'body',
+					to: 'data.TIKTOK.shopProduct.anchorTitle',
+				},
+				{
 					key: 'data__LINKEDIN__text',
 					in: 'body',
 					to: 'data.LINKEDIN.text',
@@ -2887,6 +3008,14 @@ module.exports = [
 					to: 'data.LINKEDIN.uploadIds',
 					shape: {
 						kind: 'list',
+					},
+				},
+				{
+					key: 'data__LINKEDIN__mediaItems',
+					in: 'body',
+					to: 'data.LINKEDIN.mediaItems',
+					shape: {
+						kind: 'children',
 					},
 				},
 				{
@@ -3315,6 +3444,32 @@ module.exports = [
 					key: 'data__SNAPCHAT__storyDuration',
 					in: 'body',
 					to: 'data.SNAPCHAT.storyDuration',
+				},
+				{
+					key: 'data__SNAPCHAT__link',
+					in: 'body',
+					to: 'data.SNAPCHAT.link',
+				},
+				{
+					key: 'data__SNAPCHAT__linkStickerText',
+					in: 'body',
+					to: 'data.SNAPCHAT.linkStickerText',
+				},
+				{
+					key: 'data__SNAPCHAT__linkStickerPlacement__centerX',
+					in: 'body',
+					to: 'data.SNAPCHAT.linkStickerPlacement.centerX',
+					shape: {
+						kind: 'number',
+					},
+				},
+				{
+					key: 'data__SNAPCHAT__linkStickerPlacement__centerY',
+					in: 'body',
+					to: 'data.SNAPCHAT.linkStickerPlacement.centerY',
+					shape: {
+						kind: 'number',
+					},
 				},
 				{
 					key: 'referenceKey',
@@ -4649,6 +4804,14 @@ module.exports = [
 				_body: true,
 			},
 			{
+				key: 'data__FACEBOOK__isAiGenerated',
+				label: 'Facebook: Is AI Generated',
+				type: 'boolean',
+				helpText: 'Set to true if the video was created or edited with AI. Adds Facebook\'s AI disclosure. Only for type REEL.',
+				group: 'data_facebook',
+				_body: true,
+			},
+			{
 				key: 'data__INSTAGRAM__type',
 				label: 'Instagram: Type',
 				type: 'string',
@@ -4920,6 +5083,20 @@ module.exports = [
 						sample: 'parent_post_author_only',
 					},
 				],
+				group: 'data_threads',
+				_body: true,
+			},
+			{
+				key: 'data__THREADS__locationId',
+				label: 'Threads: Location ID',
+				type: 'string',
+				group: 'data_threads',
+				_body: true,
+			},
+			{
+				key: 'data__THREADS__locationName',
+				label: 'Threads: Location Name',
+				type: 'string',
 				group: 'data_threads',
 				_body: true,
 			},
@@ -5231,6 +5408,20 @@ module.exports = [
 				_body: true,
 			},
 			{
+				key: 'data__TIKTOK__shopProduct__id',
+				label: 'TikTok: Shop Product: ID',
+				type: 'string',
+				group: 'data_tiktok',
+				_body: true,
+			},
+			{
+				key: 'data__TIKTOK__shopProduct__anchorTitle',
+				label: 'TikTok: Shop Product: Anchor Title',
+				type: 'string',
+				group: 'data_tiktok',
+				_body: true,
+			},
+			{
 				key: 'data__LINKEDIN__text',
 				label: 'LinkedIn: Text',
 				type: 'text',
@@ -5242,6 +5433,25 @@ module.exports = [
 				label: 'LinkedIn: Upload IDs',
 				type: 'string',
 				list: true,
+				group: 'data_linkedin',
+				_body: true,
+			},
+			{
+				key: 'data__LINKEDIN__mediaItems',
+				label: 'LinkedIn: Media Items',
+				children: [
+					{
+						key: 'uploadId',
+						label: 'Upload ID',
+						type: 'string',
+						required: true,
+					},
+					{
+						key: 'altText',
+						label: 'Alt Text',
+						type: 'string',
+					},
+				],
 				group: 'data_linkedin',
 				_body: true,
 			},
@@ -5890,14 +6100,14 @@ module.exports = [
 			{
 				key: 'data__GOOGLE_BUSINESS__eventStartDate',
 				label: 'Google Business Profile: Event Start Date',
-				type: 'datetime',
+				type: 'string',
 				group: 'data_google_business',
 				_body: true,
 			},
 			{
 				key: 'data__GOOGLE_BUSINESS__eventEndDate',
 				label: 'Google Business Profile: Event End Date',
-				type: 'datetime',
+				type: 'string',
 				group: 'data_google_business',
 				_body: true,
 			},
@@ -6030,6 +6240,34 @@ module.exports = [
 						sample: 'ONE_WEEK',
 					},
 				],
+				group: 'data_snapchat',
+				_body: true,
+			},
+			{
+				key: 'data__SNAPCHAT__link',
+				label: 'Snapchat: Link',
+				type: 'string',
+				group: 'data_snapchat',
+				_body: true,
+			},
+			{
+				key: 'data__SNAPCHAT__linkStickerText',
+				label: 'Snapchat: Link Sticker Text',
+				type: 'string',
+				group: 'data_snapchat',
+				_body: true,
+			},
+			{
+				key: 'data__SNAPCHAT__linkStickerPlacement__centerX',
+				label: 'Snapchat: Link Sticker Placement: Center X',
+				type: 'number',
+				group: 'data_snapchat',
+				_body: true,
+			},
+			{
+				key: 'data__SNAPCHAT__linkStickerPlacement__centerY',
+				label: 'Snapchat: Link Sticker Placement: Center Y',
+				type: 'number',
 				group: 'data_snapchat',
 				_body: true,
 			},
@@ -6433,6 +6671,14 @@ module.exports = [
 					to: 'data.FACEBOOK.textFormatPresetId',
 				},
 				{
+					key: 'data__FACEBOOK__isAiGenerated',
+					in: 'body',
+					to: 'data.FACEBOOK.isAiGenerated',
+					shape: {
+						kind: 'boolean',
+					},
+				},
+				{
 					key: 'data__INSTAGRAM__type',
 					in: 'body',
 					to: 'data.INSTAGRAM.type',
@@ -6609,6 +6855,16 @@ module.exports = [
 					key: 'data__THREADS__replyControl',
 					in: 'body',
 					to: 'data.THREADS.replyControl',
+				},
+				{
+					key: 'data__THREADS__locationId',
+					in: 'body',
+					to: 'data.THREADS.locationId',
+				},
+				{
+					key: 'data__THREADS__locationName',
+					in: 'body',
+					to: 'data.THREADS.locationName',
 				},
 				{
 					key: 'data__THREADS__linkAttachment',
@@ -6846,6 +7102,16 @@ module.exports = [
 					to: 'data.TIKTOK.locationName',
 				},
 				{
+					key: 'data__TIKTOK__shopProduct__id',
+					in: 'body',
+					to: 'data.TIKTOK.shopProduct.id',
+				},
+				{
+					key: 'data__TIKTOK__shopProduct__anchorTitle',
+					in: 'body',
+					to: 'data.TIKTOK.shopProduct.anchorTitle',
+				},
+				{
 					key: 'data__LINKEDIN__text',
 					in: 'body',
 					to: 'data.LINKEDIN.text',
@@ -6856,6 +7122,14 @@ module.exports = [
 					to: 'data.LINKEDIN.uploadIds',
 					shape: {
 						kind: 'list',
+					},
+				},
+				{
+					key: 'data__LINKEDIN__mediaItems',
+					in: 'body',
+					to: 'data.LINKEDIN.mediaItems',
+					shape: {
+						kind: 'children',
 					},
 				},
 				{
@@ -7284,6 +7558,32 @@ module.exports = [
 					key: 'data__SNAPCHAT__storyDuration',
 					in: 'body',
 					to: 'data.SNAPCHAT.storyDuration',
+				},
+				{
+					key: 'data__SNAPCHAT__link',
+					in: 'body',
+					to: 'data.SNAPCHAT.link',
+				},
+				{
+					key: 'data__SNAPCHAT__linkStickerText',
+					in: 'body',
+					to: 'data.SNAPCHAT.linkStickerText',
+				},
+				{
+					key: 'data__SNAPCHAT__linkStickerPlacement__centerX',
+					in: 'body',
+					to: 'data.SNAPCHAT.linkStickerPlacement.centerX',
+					shape: {
+						kind: 'number',
+					},
+				},
+				{
+					key: 'data__SNAPCHAT__linkStickerPlacement__centerY',
+					in: 'body',
+					to: 'data.SNAPCHAT.linkStickerPlacement.centerY',
+					shape: {
+						kind: 'number',
+					},
 				},
 				{
 					key: 'firstComment__TIKTOK',
