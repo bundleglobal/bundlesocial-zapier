@@ -560,6 +560,11 @@ const REQUIRED_OVERRIDES = new Set([
 ]);
 const usedRequiredOverrides = new Set();
 
+// Fields Zapier first shipped as "number": turning them into "integer" is a breaking change (C002)
+// that blocks promoting a minor version. The API still rejects fractions.
+const KEEP_NUMBER_TYPE = {
+	'comment.importGetList': ['offset', 'query_limit'],
+};
 // Response keys the spec marks required but the API leaves out, so they stay out of the samples.
 const SAMPLE_OMIT = {
 	'postImport.getImportedPosts': ['limit', 'remainingCapacity'],
@@ -1420,6 +1425,11 @@ function buildOperation(operationId, method, apiPath, op) {
 		const omitted = SAMPLE_OMIT[operationId].filter((k) => !(k in sample));
 		if (omitted.length) throw new Error(`Sample of ${operationId} has no ${omitted.join(', ')} to omit`);
 		sample = Object.fromEntries(Object.entries(sample).filter(([k]) => !SAMPLE_OMIT[operationId].includes(k)));
+	}
+	for (const key of KEEP_NUMBER_TYPE[operationId] ?? []) {
+		const field = fields.find((f) => f.key === key);
+		if (!field) throw new Error(`${operationId} has no field ${key} to keep as number`);
+		field.type = 'number';
 	}
 	const spec = {
 		method: method.toUpperCase(),

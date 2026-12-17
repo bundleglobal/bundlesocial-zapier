@@ -584,12 +584,12 @@ module.exports = [
 			{
 				key: 'offset',
 				label: 'Offset',
-				type: 'integer',
+				type: 'number',
 			},
 			{
 				key: 'query_limit',
 				label: 'Limit',
-				type: 'integer',
+				type: 'number',
 				helpText: 'Page size, up to 1000. Default 20.',
 			},
 		],
