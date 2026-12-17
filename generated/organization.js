@@ -358,6 +358,7 @@ module.exports = [
 			showVerboseErrors: false,
 			disconnectCheckEnabled: false,
 			deleteAccountAfter: 1,
+			requireMfa: false,
 			createdAt: '2026-01-15T10:00:00.000Z',
 			updatedAt: '2026-01-15T10:00:00.000Z',
 			createdBy: {

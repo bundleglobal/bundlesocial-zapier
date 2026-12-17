@@ -393,6 +393,14 @@ module.exports = [
 				_body: true,
 			},
 			{
+				key: 'definition__trigger__platformPostId',
+				label: 'Definition: Trigger: Platform Post ID',
+				type: 'string',
+				helpText: 'The platform\'s own ID of the post to cover, for posts published outside bundle.social: Instagram media ID, TikTok video ID, or Facebook post ID as `{pageId}_{postId}`. Comment triggers only. Pass this or `postId`, not both.',
+				group: 'definition',
+				_body: true,
+			},
+			{
 				key: 'definition__steps',
 				label: 'Definition: Steps',
 				type: 'code',
@@ -499,6 +507,11 @@ module.exports = [
 					key: 'definition__trigger__postId',
 					in: 'body',
 					to: 'definition.trigger.postId',
+				},
+				{
+					key: 'definition__trigger__platformPostId',
+					in: 'body',
+					to: 'definition.trigger.platformPostId',
 				},
 				{
 					key: 'definition__steps',
@@ -1545,6 +1558,14 @@ module.exports = [
 				_body: true,
 			},
 			{
+				key: 'definition__trigger__platformPostId',
+				label: 'Definition: Trigger: Platform Post ID',
+				type: 'string',
+				helpText: 'The platform\'s own ID of the post to cover, for posts published outside bundle.social: Instagram media ID, TikTok video ID, or Facebook post ID as `{pageId}_{postId}`. Comment triggers only. Pass this or `postId`, not both.',
+				group: 'definition',
+				_body: true,
+			},
+			{
 				key: 'definition__steps',
 				label: 'Definition: Steps',
 				type: 'code',
@@ -1651,6 +1672,11 @@ module.exports = [
 					key: 'definition__trigger__postId',
 					in: 'body',
 					to: 'definition.trigger.postId',
+				},
+				{
+					key: 'definition__trigger__platformPostId',
+					in: 'body',
+					to: 'definition.trigger.platformPostId',
 				},
 				{
 					key: 'definition__steps',

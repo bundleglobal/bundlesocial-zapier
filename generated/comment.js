@@ -60,6 +60,12 @@ module.exports = [
 				_body: true,
 			},
 			{
+				key: 'discoveredPostId',
+				label: 'Discovered Post ID',
+				type: 'string',
+				_body: true,
+			},
+			{
 				key: 'internalParentCommentId',
 				label: 'Internal Parent Comment ID',
 				type: 'string',
@@ -332,6 +338,11 @@ module.exports = [
 					key: 'importedPostId',
 					in: 'body',
 					to: 'importedPostId',
+				},
+				{
+					key: 'discoveredPostId',
+					in: 'body',
+					to: 'discoveredPostId',
 				},
 				{
 					key: 'internalParentCommentId',
