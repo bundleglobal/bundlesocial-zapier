@@ -1,3 +1,10 @@
+## [1.9.1](https://github.com/bundleglobal/bundlesocial-zapier/compare/v1.9.0...v1.9.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* keep comment import offset and limit as number fields ([#12](https://github.com/bundleglobal/bundlesocial-zapier/issues/12)) ([233c69f](https://github.com/bundleglobal/bundlesocial-zapier/commit/233c69fabc405ee5e221eb99eaeff95bdd8399b6))
+
 # [1.9.0](https://github.com/bundleglobal/bundlesocial-zapier/compare/v1.8.0...v1.9.0) (2026-12-17)
 
 
