@@ -1,3 +1,10 @@
+# [1.9.0](https://github.com/bundleglobal/bundlesocial-zapier/compare/v1.8.0...v1.9.0) (2026-12-17)
+
+
+### Features
+
+* sync with the API as of 2026-12-17 ([#11](https://github.com/bundleglobal/bundlesocial-zapier/issues/11)) ([b524849](https://github.com/bundleglobal/bundlesocial-zapier/commit/b5248492dc06f7fea20a2707ec24620802d5bccc))
+
 # [1.8.0](https://github.com/bundleglobal/bundlesocial-zapier/compare/v1.7.1...v1.8.0) (2026-11-24)
 
 
