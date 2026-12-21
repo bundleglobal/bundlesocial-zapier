@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/bundleglobal/bundlesocial-zapier/compare/v1.9.1...v1.10.0) (2026-12-21)
+
+
+### Features
+
+* Instagram caption polls ([#13](https://github.com/bundleglobal/bundlesocial-zapier/issues/13)) ([f871481](https://github.com/bundleglobal/bundlesocial-zapier/commit/f8714818f467f2161353b7401146c8d461431ba1))
+
 ## [1.9.1](https://github.com/bundleglobal/bundlesocial-zapier/compare/v1.9.0...v1.9.1) (2026-12-17)
 
 
